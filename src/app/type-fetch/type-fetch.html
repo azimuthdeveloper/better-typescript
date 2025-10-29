@@ -1,0 +1,18 @@
+<h2>Typed fetch example</h2>
+<h3>Looking for employee ID {{ userId }}...</h3>
+<button (click)="fetchData()">Fetch</button>
+
+@if (response$ | async; as response) {
+  @switch (response.state) {
+    @case ('LOADING') {
+      Loading...
+    }
+    @case ('SUCCESS') {
+      Employees name is {{ response.data.name }}
+    }
+    @case ('ERROR') {
+      Error: {{ response.error }}
+    }
+  }
+  <pre style="background-color: lightgray">{{ response | json }}</pre>
+}

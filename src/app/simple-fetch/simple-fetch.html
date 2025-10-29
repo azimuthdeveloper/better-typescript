@@ -1,0 +1,16 @@
+<h2>Simple fetch example</h2>
+<h3>Looking for employee ID {{ userId }}...</h3>
+<button (click)="fetchData()">Fetch</button>
+
+@if (response$ | async; as response) {
+  @if (response.loading) {
+    Loading...
+  }
+  @if (response.data != null) {
+    Employees name is {{ response.data.name }}
+  } @else if (response?.success == false) {
+    The API request did not succeed :(
+    <pre>{{ response!.errorMessage }}</pre>
+  }
+  <pre style="background-color: lightgray">{{ response | json }}</pre>
+}
