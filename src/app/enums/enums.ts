@@ -9,12 +9,22 @@ import { Component } from '@angular/core';
 export class Enums {
 
   public words = Object.values(ToddlersWords);
+  toddlersWords = ToddlersWords;
+
+  setKeys(){
+    this.words = Object.keys(ToddlersWords);
+  }
+
+  setValues(){
+    this.words = Object.values(ToddlersWords);
+  }
 
   constructor() {
     console.log(this.words);
   }
   // public words = ToddlersWords;
 
+  protected readonly ToddlersWords = ToddlersWords;
 }
 
 enum ToddlersWords{

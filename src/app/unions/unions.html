@@ -1,0 +1,10 @@
+<ul>
+@for (word of toddlerWords; track $index) {
+  <li>{{word}}</li>
+}
+</ul>
+
+@for (word of toddlerWords; track $index) {
+  <li>{{word}}</li>
+  ({{word == "Bird"}})
+}

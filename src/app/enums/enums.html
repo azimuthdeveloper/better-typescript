@@ -1,3 +1,23 @@
-@for (word of words; track $index) {
-  {{word}}
-}
+
+<!--<button (click)="setBoth()">Use Both</button>-->
+
+<div style="display: flex; flex-direction: column; gap: 10px; width: 200px;">
+  <button (click)="setKeys()">Use Keys</button>
+  <button (click)="setValues()">Use Values</button>
+</div>
+
+<ul>
+  @for (word of words; track $index) {
+    <li>{{word}}</li>
+  }
+</ul>
+
+Equality check
+
+<ul>
+  @for (word of words; track $index) {
+    <li>{{word}}</li> ({{words[$index] == ToddlersWords.Bird}})
+  }
+</ul>
+
+<pre>{{words}}</pre>
